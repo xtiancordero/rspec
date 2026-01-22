@@ -1,0 +1,12 @@
+test_case,username,password,expected_result,expected_message
+valid_standard_user,standard_user1,secret_sauce,success,Products
+valid_problem_user,problem_user1,secret_sauce,success,Products
+valid_performance_user,performance_glitch_use1r,secret_sauce,success,Products
+valid_error_user,error_use1r,secret_sauce,success,Products
+valid_visual_user,visua1l_user,secret_sauce,success,Products
+invalid_locked_user,locked_out_user,secret_sauce,error,Sorry, this user has been locked out
+invalid_wrong_password,standard_user,wrong_password,error,Username and password do not match
+invalid_empty_username,,secret_sauce,error,Username is required
+invalid_empty_password,standard_user,,error,Password is required
+invalid_fake_user,fake_user,fake_password,error,Username and password do not match
+invalid_special_chars,<script>alert(1)</script>,password123,error,Username and password do not match

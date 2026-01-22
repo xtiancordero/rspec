@@ -1,0 +1,65 @@
+# =============================================================================
+# USER TEST DATA
+# =============================================================================
+# Test data for Sauce Demo users.
+# Load in tests: YAML.load_file('spec/fixtures/users.yml')
+# =============================================================================
+
+# Valid users that can login successfully
+valid_users:
+  standard_user:
+    username: standard_user2
+    password: secret_sauce
+    description: Standard user with full access
+
+  problem_user:
+    username: problem_user
+    password: secret_sauce
+    description: User that experiences UI bugs
+
+  performance_glitch_user:
+    username: performance_glitch_user
+    password: secret_sauce
+    description: User that experiences slow performance
+
+  error_user:
+    username: error_user
+    password: secret_sauce
+    description: User that triggers error states
+
+  visual_user:
+    username: visual_user
+    password: secret_sauce
+    description: User that sees visual bugs
+
+# Invalid users that should fail login
+invalid_users:
+  locked_out_user:
+    username: locked_out_user
+    password: secret_sauce
+    expected_error: Sorry, this user has been locked out
+
+  wrong_password:
+    username: standard_user
+    password: wrong_password
+    expected_error: Username and password do not match
+
+  empty_username:
+    username: ""
+    password: secret_sauce
+    expected_error: Username is required
+
+  empty_password:
+    username: standard_user
+    password: ""
+    expected_error: Password is required
+
+  nonexistent_user:
+    username: fake_user
+    password: fake_password
+    expected_error: Username and password do not match
+
+# Default user for most tests
+default:
+  username: standard_user
+  password: secret_sauce
